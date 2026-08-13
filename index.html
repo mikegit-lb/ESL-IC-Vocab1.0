@@ -1,0 +1,1038 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Money & Happiness: Turkish Definition Matching</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Nunito", "Segoe UI", system-ui, sans-serif;
+      color: #22332d;
+      background:
+        radial-gradient(circle at top left, rgba(16, 122, 99, 0.12), transparent 30%),
+        radial-gradient(circle at bottom right, rgba(242, 183, 5, 0.16), transparent 28%),
+        #f5f3ea;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #0c3b30, #146c54 65%, #0c3b30);
+      color: #f7fff9;
+      padding: 26px clamp(16px, 4vw, 42px);
+      border-bottom: 6px solid #f2b705;
+    }
+
+    .hero-inner {
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .hero h1 {
+      margin: 0;
+      font-family: "Fredoka", "Nunito", sans-serif;
+      font-size: clamp(1.7rem, 3vw, 2.8rem);
+      line-height: 1.06;
+    }
+
+    .hero p {
+      margin: 10px 0 0;
+      max-width: 85ch;
+      color: #d8efe3;
+      font-size: 1rem;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .tag {
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.13);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      font-weight: 800;
+      font-size: 0.86rem;
+    }
+
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      padding: 12px clamp(16px, 4vw, 42px);
+      background: rgba(248, 247, 240, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(24, 64, 51, 0.14);
+    }
+
+    .btn {
+      border: 0;
+      border-radius: 12px;
+      padding: 0.72rem 0.95rem;
+      font-family: "Nunito", sans-serif;
+      font-size: 0.94rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.12s ease, opacity 0.12s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn.primary {
+      background: #0f766e;
+      color: #ffffff;
+      box-shadow: 0 3px 0 rgba(15, 118, 110, 0.35);
+    }
+
+    .btn.secondary {
+      background: #b45309;
+      color: #ffffff;
+      box-shadow: 0 3px 0 rgba(180, 83, 9, 0.3);
+    }
+
+    .btn.ghost {
+      background: #ffffff;
+      color: #123f35;
+      border: 2px solid rgba(18, 63, 53, 0.22);
+    }
+
+    .message {
+      margin-left: auto;
+      font-weight: 800;
+      color: #315348;
+      min-width: min(100%, 340px);
+    }
+
+    .message.success {
+      color: #157347;
+    }
+
+    .message.info {
+      color: #7a5a00;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 12px clamp(16px, 4vw, 42px);
+      background: rgba(248, 247, 240, 0.72);
+      border-bottom: 1px solid rgba(24, 64, 51, 0.1);
+    }
+
+    .tab {
+      border: 0;
+      background: #ffffff;
+      color: #123f35;
+      border-radius: 999px;
+      padding: 0.45rem 0.8rem;
+      font-family: "Nunito", sans-serif;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+      border: 2px solid rgba(18, 63, 53, 0.14);
+    }
+
+    .tab.active {
+      background: #0f3d33;
+      color: #ffffff;
+      border-color: #0f3d33;
+    }
+
+    .tab-num {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      display: inline-grid;
+      place-items: center;
+      background: rgba(255, 255, 255, 0.18);
+      font-size: 0.9rem;
+    }
+
+    .tab-score {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      min-width: 38px;
+      padding: 0.1rem 0.45rem;
+      border-radius: 999px;
+      background: #f2b705;
+      color: #422c00;
+      font-size: 0.82rem;
+    }
+
+    .tab-score.visible {
+      display: inline-flex;
+    }
+
+    .tab-score.perfect {
+      background: #22c55e;
+      color: #ffffff;
+    }
+
+    main {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 20px clamp(16px, 4vw, 42px);
+    }
+
+    .group-section {
+      display: none;
+    }
+
+    .group-section.active {
+      display: block;
+    }
+
+    .group-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .group-head h2 {
+      margin: 0;
+      font-family: "Fredoka", "Nunito", sans-serif;
+      color: #123f35;
+      font-size: clamp(1.35rem, 2vw, 1.7rem);
+    }
+
+    .group-sub {
+      margin: 5px 0 0;
+      color: #5c6f68;
+    }
+
+    .pill {
+      background: #e8f1ea;
+      border-radius: 999px;
+      padding: 0.4rem 0.65rem;
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: #195645;
+      white-space: nowrap;
+    }
+
+    .columns {
+      display: grid;
+      grid-template-columns: 320px minmax(0, 1fr);
+      gap: 18px;
+      align-items: start;
+    }
+
+    .panel {
+      background: #ffffff;
+      border: 2px solid rgba(23, 70, 57, 0.16);
+      border-radius: 20px;
+      padding: 14px;
+      box-shadow: 0 12px 28px rgba(17, 45, 37, 0.08);
+    }
+
+    .panel h3 {
+      margin: 0 0 10px;
+      font-family: "Fredoka", "Nunito", sans-serif;
+      color: #123f35;
+    }
+
+    .word-bank {
+      border: 2px dashed #7ba795;
+      background: #f8fffa;
+      border-radius: 16px;
+      min-height: 260px;
+      padding: 10px;
+    }
+
+    .slot-area {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-content: flex-start;
+      min-height: 52px;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.45rem 0.8rem;
+      border-radius: 999px;
+      background: #ffffff;
+      border: 2px solid rgba(15, 118, 110, 0.24);
+      border-bottom-width: 4px;
+      box-shadow: 0 2px 0 rgba(31, 64, 55, 0.08);
+      font-weight: 800;
+      color: #123f35;
+      cursor: grab;
+      user-select: none;
+      touch-action: manipulation;
+      transition: transform 0.12s ease, background 0.12s ease;
+    }
+
+    .chip:hover {
+      transform: translateY(-2px) rotate(-1deg);
+      background: #fffef8;
+    }
+
+    .chip:focus-visible,
+    .chip.selected {
+      outline: 3px solid #b45309;
+      outline-offset: 2px;
+      background: #fff7e6;
+    }
+
+    .chip.dragging {
+      opacity: 0.55;
+      transform: scale(0.98);
+    }
+
+    .def-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .def-row {
+      background: #ffffff;
+      border: 2px solid rgba(23, 70, 57, 0.16);
+      border-radius: 16px;
+      padding: 10px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 190px;
+      gap: 10px;
+      align-items: center;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .def-text {
+      font-weight: 700;
+      color: #27423a;
+      line-height: 1.35;
+    }
+
+    .answer-slot {
+      min-height: 50px;
+      border: 2px dashed #b8cec2;
+      border-radius: 14px;
+      padding: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #fbfdf9;
+    }
+
+    .answer-slot.filled {
+      border-style: solid;
+      background: #ffffff;
+    }
+
+    .def-row.correct {
+      border-color: #15803d;
+      background: #f2fdf4;
+    }
+
+    .def-row.correct .answer-slot {
+      border-color: #22c55e;
+      background: #f2fdf4;
+    }
+
+    .def-row.incorrect {
+      border-color: #b91c1c;
+      background: #fff5f4;
+    }
+
+    .def-row.incorrect .answer-slot {
+      border-color: #ef4444;
+    }
+
+    .drop-zone.drag-over {
+      outline: 3px dashed #0f766e;
+      outline-offset: 3px;
+    }
+
+    footer {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 clamp(16px, 4vw, 42px) 28px;
+      color: #61756b;
+      font-size: 0.92rem;
+    }
+
+    @media (max-width: 900px) {
+      .columns {
+        grid-template-columns: 1fr;
+      }
+
+      .word-bank {
+        min-height: 140px;
+      }
+
+      .def-row {
+        grid-template-columns: 1fr;
+      }
+
+      .answer-slot {
+        min-height: 54px;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .message {
+        margin-left: 0;
+        flex: 1 1 100%;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="hero">
+    <div class="hero-inner">
+      <h1>Money & Happiness: Turkish Definition Matching</h1>
+      <p>
+        Match each English vocabulary word with its Turkish meaning. The exercise has
+        <strong>10 groups</strong>. Each group contains <strong>10 words</strong>.
+        <br />
+        İngilizce kelime kartını Türkçe anlamın yanına sürükleyin veya önce karta, sonra hedef kutuya dokunun.
+      </p>
+      <div class="tag-row">
+        <span class="tag">100 vocabulary word</span>
+        <span class="tag">10 groups</span>
+        <span class="tag">10 words per group</span>
+        <span class="tag">Turkish meanings</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="toolbar">
+    <button id="check-group-btn" class="btn primary" type="button">Check this group</button>
+    <button id="check-all-btn" class="btn primary" type="button">Check all groups</button>
+    <button id="show-group-btn" class="btn secondary" type="button">Show answers for this group</button>
+    <button id="reset-group-btn" class="btn ghost" type="button">Reset this group</button>
+    <button id="reset-all-btn" class="btn ghost" type="button">Reset all</button>
+
+    <div id="message" class="message info" role="status" aria-live="polite">
+      Group 1: drag English words to Turkish meanings.
+    </div>
+  </div>
+
+  <nav id="tabs" class="tabs" role="tablist" aria-label="Vocabulary groups"></nav>
+
+  <main id="groups"></main>
+
+  <footer>
+    Tip: Some words appear in different groups because they appear more than once in the original vocabulary list.
+    Each group is checked separately.
+  </footer>
+
+  <script>
+    const GROUPS = [
+      {
+        title: "Group 1",
+        label: "Questions 1–2",
+        items: [
+          { en: "Basic needs", tr: "Yiyecek, su ve barınma gibi temel ihtiyaçlar" },
+          { en: "struggle", tr: "Zor bir durumla başa çıkmak için çabalama" },
+          { en: "content", tr: "Elindekiyle mutlu, memnun" },
+          { en: "financial status", tr: "Kişinin gelir ve para durumu" },
+          { en: "comfortable", tr: "Rahat ve konforlu" },
+          { en: "Stressful", tr: "Stres veren, gerginlik yaratan" },
+          { en: "burnout", tr: "Aşırı çalışma sonucu tükenme" },
+          { en: "pressure", tr: "İş hayatında hissedilen baskı" },
+          { en: "balance", tr: "İş ve özel hayat arasında denge" },
+          { en: "satisfaction", tr: "Memnuniyet, tatmin olma" }
+        ]
+      },
+      {
+        title: "Group 2",
+        label: "Questions 3–4",
+        items: [
+          { en: "Investment", tr: "Gelecekte kazanç sağlamak için harcama" },
+          { en: "luxury", tr: "Pahalı ve özel bir şey" },
+          { en: "value", tr: "Bir şeyin değeri veya önemi" },
+          { en: "regrettable", tr: "Pişmanlık veren" },
+          { en: "purchase", tr: "Satın alınan şey" },
+          { en: "Burden", tr: "Taşınması zor yük" },
+          { en: "pressure", tr: "Zengin insanların üzerindeki beklenti baskısı" },
+          { en: "expectations", tr: "İnsanların birinden bekledikleri" },
+          { en: "lifestyle", tr: "Yaşam biçimi" },
+          { en: "complexity", tr: "Karmaşıklık" }
+        ]
+      },
+      {
+        title: "Group 3",
+        label: "Questions 5–6",
+        items: [
+          { en: "Instant", tr: "Anında olan, hemen" },
+          { en: "windfall", tr: "Beklenmedik para veya şans" },
+          { en: "generosity", tr: "Cömertlik" },
+          { en: "investment", tr: "Yatırım; para yerleştirme" },
+          { en: "dream", tr: "Hayal" },
+          { en: "Memory", tr: "Hatıra" },
+          { en: "possession", tr: "Sahip olunan şey" },
+          { en: "tangible", tr: "Elle tutulabilir, somut" },
+          { en: "ephemeral", tr: "Kısa süreli, geçici" },
+          { en: "lasting", tr: "Kalıcı" }
+        ]
+      },
+      {
+        title: "Group 4",
+        label: "Questions 7–8",
+        items: [
+          { en: "Budgeting", tr: "Bütçe yapma" },
+          { en: "planning", tr: "Plan yapma" },
+          { en: "security", tr: "Maddi güvence" },
+          { en: "temptation", tr: "Harcanmaya çeken cazip şey" },
+          { en: "discipline", tr: "Para konusunda özdenetim" },
+          { en: "Financial literacy", tr: "Parayı anlama ve kullanma bilgisi" },
+          { en: "responsibility", tr: "Sorumluluk" },
+          { en: "awareness", tr: "Farkındalık" },
+          { en: "management", tr: "Yönetim; para yönetimi" },
+          { en: "practical", tr: "Uygulamalı, işe yarar" }
+        ]
+      },
+      {
+        title: "Group 5",
+        label: "Questions 9–10",
+        items: [
+          { en: "Greed", tr: "Aşırı para hırsı" },
+          { en: "ambition", tr: "Güçlü başarı isteği" },
+          { en: "motivation", tr: "Motivasyon" },
+          { en: "accumulation", tr: "Biriktirme, yığma" },
+          { en: "status", tr: "Toplumsal konum" },
+          { en: "Welfare", tr: "Devletin ihtiyaç sahiplerine yardımı" },
+          { en: "equality", tr: "Eşitlik" },
+          { en: "tax", tr: "Vergi" },
+          { en: "support", tr: "Destek" },
+          { en: "poverty", tr: "Yoksulluk" }
+        ]
+      },
+      {
+        title: "Group 6",
+        label: "Questions 11–12",
+        items: [
+          { en: "Modern", tr: "Çağdaş, modern" },
+          { en: "necessity", tr: "Gereklilik" },
+          { en: "tradition", tr: "Gelenek" },
+          { en: "shift", tr: "Değişim" },
+          { en: "consumerism", tr: "Sürekli satın alma kültürü" },
+          { en: "Guidance", tr: "Rehberlik" },
+          { en: "habit", tr: "Alışkanlık" },
+          { en: "discipline", tr: "Biriktirmek için düzenli özdenetim" },
+          { en: "strategy", tr: "Strateji, planlı yöntem" },
+          { en: "temptation", tr: "Para biriktirmeyi zorlaştıran istek" }
+        ]
+      },
+      {
+        title: "Group 7",
+        label: "Questions 13–14",
+        items: [
+          { en: "Charity", tr: "Hayır kurumu" },
+          { en: "donation", tr: "Bağış" },
+          { en: "kindness", tr: "Naziklik, iyilik" },
+          { en: "philanthropy", tr: "Büyük bağışlarla insanlara yardım" },
+          { en: "attitude", tr: "Tutum" },
+          { en: "Value", tr: "Değer; bir şeyin önemi" },
+          { en: "effort", tr: "Çaba" },
+          { en: "hard-earned", tr: "Zorlukla kazanılmış" },
+          { en: "scarcity", tr: "Kıtlık" },
+          { en: "reality", tr: "Gerçek" }
+        ]
+      },
+      {
+        title: "Group 8",
+        label: "Questions 15–16",
+        items: [
+          { en: "Support", tr: "Bir kişiye veya amaca yardım" },
+          { en: "impact", tr: "Etki" },
+          { en: "charity", tr: "Yardım kuruluşu" },
+          { en: "mission", tr: "Misyon, görev" },
+          { en: "change", tr: "Değişim" },
+          { en: "Debt", tr: "Borç" },
+          { en: "convenience", tr: "Kolaylık" },
+          { en: "interest", tr: "Faiz" },
+          { en: "plastic", tr: "Kredi kartı anlamında plastik" },
+          { en: "invisible", tr: "Görünmez" }
+        ]
+      },
+      {
+        title: "Group 9",
+        label: "Questions 17–18",
+        items: [
+          { en: "Excessive", tr: "Aşırı" },
+          { en: "talent", tr: "Yetenek" },
+          { en: "contribution", tr: "Katkı" },
+          { en: "worth", tr: "Değer, kıymet" },
+          { en: "debate", tr: "Tartışma" },
+          { en: "Necessity", tr: "İhtiyaç, zorunluluk" },
+          { en: "desire", tr: "İstek, arzu" },
+          { en: "essential", tr: "Temel, gerekli" },
+          { en: "luxury", tr: "Lüks" },
+          { en: "priority", tr: "Öncelik" }
+        ]
+      },
+      {
+        title: "Group 10",
+        label: "Questions 19–20",
+        items: [
+          { en: "Awkward", tr: "Rahatsız, tuhaf" },
+          { en: "trust", tr: "Güven" },
+          { en: "obligation", tr: "Zorunluluk" },
+          { en: "repayment", tr: "Borcu geri ödeme" },
+          { en: "relationship", tr: "İlişki" },
+          { en: "Correlation", tr: "İki şey arasındaki bağlantı" },
+          { en: "wealth", tr: "Zenginlik" },
+          { en: "well-being", tr: "İyi olma hali" },
+          { en: "perception", tr: "Algı" },
+          { en: "mindset", tr: "Zihniyet" }
+        ]
+      }
+    ];
+
+    function shuffle(array) {
+      for (let i = array.length - 1; i > 0; i -= 1) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [array[i], array[j]] = [array[j], array[i]];
+      }
+      return array;
+    }
+
+    function closestFromEvent(event, selector) {
+      const target = event.target;
+      if (!target || typeof target.closest !== "function") return null;
+      return target.closest(selector);
+    }
+
+    function setMessage(text, type = "info") {
+      const messageEl = document.getElementById("message");
+      messageEl.textContent = text;
+      messageEl.className = `message ${type}`;
+    }
+
+    const tabsRoot = document.getElementById("tabs");
+    const groupsRoot = document.getElementById("groups");
+
+    GROUPS.forEach((group, groupIndex) => {
+      const tab = document.createElement("button");
+      tab.className = "tab";
+      tab.type = "button";
+      tab.dataset.group = groupIndex;
+      tab.setAttribute("role", "tab");
+      tab.setAttribute("aria-selected", groupIndex === 0 ? "true" : "false");
+      tab.innerHTML = `
+        <span class="tab-num">${groupIndex + 1}</span>
+        <span class="tab-label">${group.label}</span>
+        <span class="tab-score"></span>
+      `;
+      tab.addEventListener("click", () => setActiveGroup(groupIndex));
+      tabsRoot.appendChild(tab);
+
+      const cards = group.items.map((item, itemIndex) => ({
+        id: `g${groupIndex}-i${itemIndex}`,
+        en: item.en,
+        tr: item.tr
+      }));
+
+      const shuffledWords = shuffle([...cards]);
+      const shuffledDefs = shuffle([...cards]);
+
+      const section = document.createElement("section");
+      section.className = "group-section";
+      section.dataset.group = groupIndex;
+      if (groupIndex === 0) section.classList.add("active");
+
+      section.innerHTML = `
+        <div class="group-head">
+          <div>
+            <h2>${group.title}: ${group.label}</h2>
+            <p class="group-sub">Match 10 English words with their Turkish meanings.</p>
+          </div>
+          <span class="group-count pill">0/10 placed</span>
+        </div>
+
+        <div class="columns">
+          <div class="panel">
+            <h3>English words</h3>
+            <div class="word-bank drop-zone" data-group="${groupIndex}" aria-label="Word bank for ${group.title}">
+              <div class="slot-area"></div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <h3>Turkish meanings</h3>
+            <div class="def-list">
+              ${shuffledDefs
+                .map(
+                  (card) => `
+                    <div class="def-row drop-zone" data-group="${groupIndex}" data-answer="${card.id}">
+                      <div class="def-text">${card.tr}</div>
+                      <div class="answer-slot"></div>
+                    </div>
+                  `
+                )
+                .join("")}
+            </div>
+          </div>
+        </div>
+      `;
+
+      groupsRoot.appendChild(section);
+
+      const bankArea = section.querySelector(".word-bank .slot-area");
+
+      shuffledWords.forEach((card) => {
+        const chip = document.createElement("div");
+        chip.className = "chip";
+        chip.dataset.id = card.id;
+        chip.dataset.group = groupIndex;
+        chip.dataset.word = card.en;
+        chip.textContent = card.en;
+        chip.draggable = true;
+        chip.tabIndex = 0;
+        chip.setAttribute("role", "button");
+        chip.setAttribute(
+          "aria-label",
+          `${card.en}. Press Enter to select, then choose a Turkish meaning.`
+        );
+        bankArea.appendChild(chip);
+      });
+
+      updateGroupUI(section);
+    });
+
+    let selectedChip = null;
+
+    function activeSection() {
+      return document.querySelector(".group-section.active");
+    }
+
+    function clearSelection() {
+      if (selectedChip) {
+        selectedChip.classList.remove("selected");
+        selectedChip = null;
+      }
+    }
+
+    function toggleSelection(chip) {
+      if (selectedChip === chip) {
+        clearSelection();
+        setMessage("Card deselected. Choose another card.", "info");
+        return;
+      }
+
+      clearSelection();
+      selectedChip = chip;
+      chip.classList.add("selected");
+      setMessage(`Selected “${chip.dataset.word}”. Now click a Turkish meaning box.`, "info");
+    }
+
+    function setActiveGroup(groupIndex) {
+      clearSelection();
+
+      document.querySelectorAll(".tab").forEach((tab) => {
+        const isActive = Number(tab.dataset.group) === groupIndex;
+        tab.classList.toggle("active", isActive);
+        tab.setAttribute("aria-selected", isActive ? "true" : "false");
+      });
+
+      document.querySelectorAll(".group-section").forEach((section) => {
+        const isActive = Number(section.dataset.group) === groupIndex;
+        section.classList.toggle("active", isActive);
+      });
+
+      setMessage(`Group ${groupIndex + 1}: drag English words to Turkish meanings.`, "info");
+    }
+
+    function updateTabScore(groupIndex, score) {
+      const tab = document.querySelector(`.tab[data-group="${groupIndex}"]`);
+      if (!tab) return;
+
+      const scoreEl = tab.querySelector(".tab-score");
+
+      if (score === null || score === undefined) {
+        scoreEl.textContent = "";
+        scoreEl.classList.remove("visible", "perfect");
+        return;
+      }
+
+      scoreEl.textContent = `${score}/10`;
+      scoreEl.classList.add("visible");
+      scoreEl.classList.toggle("perfect", score === 10);
+    }
+
+    function clearSectionVisual(section) {
+      section.querySelectorAll(".def-row").forEach((row) => {
+        row.classList.remove("correct", "incorrect");
+      });
+      clearTabScore(section.dataset.group);
+    }
+
+    function updateGroupUI(section) {
+      section.querySelectorAll(".answer-slot").forEach((slot) => {
+        slot.classList.toggle("filled", Boolean(slot.querySelector(".chip")));
+      });
+
+      const remaining = section.querySelectorAll(".word-bank .chip").length;
+      const placed = 10 - remaining;
+      const countEl = section.querySelector(".group-count");
+      if (countEl) countEl.textContent = `${placed}/10 placed`;
+    }
+
+    function moveChipToBank(chip, bankZone) {
+      const bankArea = bankZone.querySelector(".slot-area");
+      bankArea.appendChild(chip);
+
+      const section = bankZone.closest(".group-section");
+      clearSectionVisual(section);
+      updateGroupUI(section);
+    }
+
+    function moveChipToRow(chip, row) {
+      const section = row.closest(".group-section");
+      const bankArea = section.querySelector(".word-bank .slot-area");
+      const targetSlot = row.querySelector(".answer-slot");
+      const existingChip = targetSlot.querySelector(".chip");
+
+      if (existingChip && existingChip !== chip) {
+        bankArea.appendChild(existingChip);
+      }
+
+      targetSlot.appendChild(chip);
+      clearSectionVisual(section);
+      updateGroupUI(section);
+    }
+
+    function evaluateSection(section) {
+      let correct = 0;
+
+      section.querySelectorAll(".def-row").forEach((row) => {
+        const chip = row.querySelector(".chip");
+        const isCorrect = Boolean(chip && chip.dataset.id === row.dataset.answer);
+
+        row.classList.toggle("correct", isCorrect);
+        row.classList.toggle("incorrect", !isCorrect && Boolean(chip));
+
+        if (isCorrect) correct += 1;
+      });
+
+      return correct;
+    }
+
+    function resetGroup(section, shuffleCards = true) {
+      const bankArea = section.querySelector(".word-bank .slot-area");
+      const chips = [...section.querySelectorAll(".chip")];
+
+      if (shuffleCards) shuffle(chips);
+
+      chips.forEach((chip) => bankArea.appendChild(chip));
+
+      clearSectionVisual(section);
+      updateGroupUI(section);
+    }
+
+    function showGroupAnswer(section) {
+      const bankArea = section.querySelector(".word-bank .slot-area");
+
+      section.querySelectorAll(".chip").forEach((chip) => {
+        bankArea.appendChild(chip);
+      });
+
+      section.querySelectorAll(".def-row").forEach((row) => {
+        const answerChip = section.querySelector(`.chip[data-id="${row.dataset.answer}"]`);
+        const slot = row.querySelector(".answer-slot");
+        if (answerChip && slot) slot.appendChild(answerChip);
+      });
+
+      clearSectionVisual(section);
+      const score = evaluateSection(section);
+      updateTabScore(section.dataset.group, score);
+      updateGroupUI(section);
+    }
+
+    document.addEventListener("dragstart", (event) => {
+      const chip = closestFromEvent(event, ".chip");
+      if (!chip) return;
+
+      event.dataTransfer.setData("text/plain", chip.dataset.id);
+      event.dataTransfer.effectAllowed = "move";
+
+      window.setTimeout(() => {
+        chip.classList.add("dragging");
+      }, 0);
+    });
+
+    document.addEventListener("dragend", (event) => {
+      const chip = closestFromEvent(event, ".chip");
+      if (chip) chip.classList.remove("dragging");
+    });
+
+    document.addEventListener("dragover", (event) => {
+      const zone = closestFromEvent(event, ".drop-zone");
+      if (!zone) return;
+
+      event.preventDefault();
+      event.dataTransfer.dropEffect = "move";
+      zone.classList.add("drag-over");
+    });
+
+    document.addEventListener("dragleave", (event) => {
+      const zone = closestFromEvent(event, ".drop-zone");
+      if (!zone) return;
+
+      const related = event.relatedTarget;
+      if (!related || !zone.contains(related)) {
+        zone.classList.remove("drag-over");
+      }
+    });
+
+    document.addEventListener("drop", (event) => {
+      const zone = closestFromEvent(event, ".drop-zone");
+      if (!zone) return;
+
+      event.preventDefault();
+      zone.classList.remove("drag-over");
+
+      const chipId = event.dataTransfer.getData("text/plain");
+      const chip = document.querySelector(`.chip[data-id="${chipId}"]`);
+      if (!chip) return;
+
+      if (chip.dataset.group !== zone.dataset.group) {
+        setMessage("Please use the cards from the current group.", "info");
+        return;
+      }
+
+      if (zone.classList.contains("word-bank")) {
+        moveChipToBank(chip, zone);
+      } else if (zone.classList.contains("def-row")) {
+        moveChipToRow(chip, zone);
+      }
+    });
+
+    document.addEventListener("click", (event) => {
+      if (closestFromEvent(event, "button")) {
+        clearSelection();
+        return;
+      }
+
+      const chip = closestFromEvent(event, ".chip");
+      const zone = closestFromEvent(event, ".drop-zone");
+
+      if (chip) {
+        toggleSelection(chip);
+        return;
+      }
+
+      if (zone && selectedChip) {
+        if (selectedChip.dataset.group !== zone.dataset.group) {
+          setMessage("Please use the cards from the current group.", "info");
+          return;
+        }
+
+        if (zone.classList.contains("word-bank")) {
+          moveChipToBank(selectedChip, zone);
+        } else if (zone.classList.contains("def-row")) {
+          moveChipToRow(selectedChip, zone);
+        }
+
+        clearSelection();
+      }
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Enter" || event.key === " ") {
+        const chip = closestFromEvent(event, ".chip");
+        if (chip) {
+          event.preventDefault();
+          toggleSelection(chip);
+        }
+      }
+    });
+
+    document.getElementById("check-group-btn").addEventListener("click", () => {
+      clearSelection();
+      const section = activeSection();
+      const score = evaluateSection(section);
+      updateTabScore(section.dataset.group, score);
+
+      if (score === 10) {
+        setMessage("Excellent! This group is completely correct.", "success");
+      } else {
+        setMessage(`You have ${score}/10 correct in this group. Check the red boxes.`, "info");
+      }
+    });
+
+    document.getElementById("check-all-btn").addEventListener("click", () => {
+      clearSelection();
+      let total = 0;
+
+      document.querySelectorAll(".group-section").forEach((section) => {
+        const score = evaluateSection(section);
+        total += score;
+        updateTabScore(section.dataset.group, score);
+      });
+
+      if (total === 100) {
+        setMessage("Amazing! All 100 words are matched correctly.", "success");
+      } else {
+        setMessage(`Total score: ${total}/100 across all 10 groups.`, "info");
+      }
+    });
+
+    document.getElementById("show-group-btn").addEventListener("click", () => {
+      clearSelection();
+      const section = activeSection();
+      showGroupAnswer(section);
+      setMessage("Answers shown for this group. You can reset it to try again.", "success");
+    });
+
+    document.getElementById("reset-group-btn").addEventListener("click", () => {
+      clearSelection();
+      const section = activeSection();
+      resetGroup(section, true);
+      setMessage("This group has been reset.", "info");
+    });
+
+    document.getElementById("reset-all-btn").addEventListener("click", () => {
+      clearSelection();
+
+      document.querySelectorAll(".group-section").forEach((section) => {
+        resetGroup(section, true);
+      });
+
+      setActiveGroup(0);
+      setMessage("All groups have been reset.", "info");
+    });
+
+    setMessage("Group 1: drag English words to Turkish meanings, or tap a word and then tap a meaning.", "info");
+  </script>
+</body>
+</html>
